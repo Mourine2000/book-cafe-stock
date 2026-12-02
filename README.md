@@ -18,7 +18,7 @@ flowchart LR
     CD -->|Update Deployment & Rollout Status| K8S[Kubernetes Cluster: kind cicd-lab\n2-Replica Deployment + ClusterIP Service]
     GHCR -->|Pull Image| K8S
 ```
-
+```
 book-cafe-stock/
 ├── app/
 │   ├── __init__.py
@@ -43,6 +43,7 @@ book-cafe-stock/
 │       └── cd.yml           # Self-hosted runner Kubernetes deployment & rollout verification
 ├── Dockerfile               # Container image running Gunicorn as non-root user appuser
 └── requirements.txt         # Runtime and test dependencies (Flask, Gunicorn, pytest, ruff)
+```
 
 #clone and set up virtual environment, and run local checks
 git clone [https://github.com/mourine2000/book-cafe-stock.git](https://github.com/mourine2000/book-cafe-stock.git)
