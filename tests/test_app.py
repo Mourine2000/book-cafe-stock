@@ -105,3 +105,20 @@ def test_ui_pages_and_stylesheet() -> None:
     assert about_resp.status_code == 200
     assert b"Cardamom Oat Latte" in about_resp.data
     assert b"214 Linden Row" in about_resp.data
+
+
+def test_book_creation_sets_availability_note() -> None:
+    client = app.test_client()
+    resp = client.post(
+        "/books",
+        json={
+            "title": "The Left Hand of Darkness",
+            "author": "Ursula K. Le Guin",
+            "genre": "sci-fi",
+            "in_stock": True,
+        },
+    )
+    assert resp.status_code in (200, 201)
+    data = resp.get_json()
+    assert data["in_stock"] is True
+    assert data["availability_note"] == "Available on shelf"
