@@ -17,6 +17,7 @@ flowchart LR
     GH -->|Trigger CD on Release Tag| CD[GitHub Actions: CD Pipeline\nSelf-Hosted Runner: actions-runner]
     CD -->|Update Deployment & Rollout Status| K8S[Kubernetes Cluster: kind cicd-lab\n2-Replica Deployment + ClusterIP Service]
     GHCR -->|Pull Image| K8S
+```
 
 book-cafe-stock/
 ├── app/
