@@ -120,5 +120,6 @@ def test_book_creation_sets_availability_note() -> None:
     )
     assert resp.status_code in (200, 201)
     data = resp.get_json()
-    assert data["in_stock"] is True
-    assert data["availability_note"] == "Available on shelf"
+    book = data["book"]
+    assert book["in_stock"] is True
+    assert book["availability_note"] == "Available on shelf"

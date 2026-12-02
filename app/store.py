@@ -133,6 +133,9 @@ def add_book(title: str, author: str, genre: str, in_stock: bool) -> tuple[dict[
         "author": author,
         "genre": genre,
         "in_stock": in_stock,
+        "availability_note": (
+            "Available on shelf" if in_stock else "Restock pending"
+        ),
     }
     _NEXT_BOOK_ID += 1
     _BOOKS.append(book)
